@@ -24,7 +24,7 @@ The main argument is mathematical. It expands the expectation into exact interva
 - [长区间估计](proofs/cycle-clock-tail.zh-CN.md)
 - [Exact verification programs](code/cycle_clocks)
 
-The broader collection of related mathematical notes is in [math-notes-e-and-grid-snakes](https://github.com/puzi12138/math-notes-e-and-grid-snakes).
+More topics and results are listed in the [mathematics research catalog](https://github.com/puzi12138/math-research).
 
 ## Verification
 
