@@ -8,11 +8,11 @@ Let $n=2m\ge4$. The vertices of $C_n$ have independent exponential clocks. Exact
 
 **For $m\ge3$,**
 
-$$
+```math
 \mathbb E K(a^*)-\mathbb E K(a)
 \ge \frac{9}{1600}\,D(a)t^2.
 \tag{1}
-$$
+```
 
 The two alternating assignments are therefore the only maximizers on a labeled cycle. For $m=2$, the first arrival is accepted and blocks its two neighbors. Its opposite vertex is then also accepted, so every assignment yields exactly two accepted vertices. At $\lambda=1$ all assignments have the same expectation.
 
@@ -24,10 +24,10 @@ Fix distinct arrival times. Call a vertex a valley if it arrives before both nei
 
 If the arc has even length, the distances from its two valleys to the peak have the same parity. The peak is accepted when both distances are even and is blocked from both sides when they are odd. In either case, consecutive accepted vertices on the arc are two edges apart. If the arc has odd length, the peak is blocked from just one side and there is exactly one gap of three edges. A single valley yields one arc of even length around the entire cycle. Since the gaps between accepted vertices sum to $2m$, in every run
 
-$$
+```math
 K=m-\tfrac12\,\#\{\text{odd-length arcs between consecutive valleys}\}.
 \tag{2}
-$$
+```
 
 ## 2. An exact interval expansion
 
@@ -52,23 +52,23 @@ $$
 
 To see this, call a vertex available at time $s$ if its clock has yet to ring and it has no accepted neighbor. Availability can only be lost. For a contiguous interval $I$, let $Q_I(s)$ be the probability that all its vertices are available, let $A_I$ be the sum of their rates, and set $H_I(s)=e^{A_I s}Q_I(s)$. All vertices of $I$ cease to be jointly available when one of their own clocks rings or when an available outside neighbor rings. Let $\partial I$ be the set of distinct outside neighbors. The instantaneous loss rates give
 
-$$
+```math
 H_I'(s)=-\sum_{b\in\partial I}a_b e^{-a_b s}H_{I\cup\{b\}}(s),
 \qquad H_I(0)=1,\qquad H_C(s)=1.
-$$
+```
 
-Vertex $i$ is accepted with probability $\int_0^\infty a_i e^{-a_i s}H_{\{i\}}(s)\,ds$. Substitute the integrated loss equation repeatedly. Each added vertex gives a minus sign and an earlier integration time. For a fixed final proper interval, reading the times from earliest to latest removes one endpoint at a time. Every such order determines a unique starting vertex and sequence of extensions. When the final interval is the whole cycle, the earliest vertex may be arbitrary, after which the same endpoint rule applies. There is only one distinct outside neighbor at length $n-1$, so each whole-cycle order is counted once. This proves (4).
+Vertex $`i`$ is accepted with probability $`\int_0^\infty a_i e^{-a_i s}H_{\{i\}}(s)\,ds`$. Substitute the integrated loss equation repeatedly. Each added vertex gives a minus sign and an earlier integration time. For a fixed final proper interval, reading the times from earliest to latest removes one endpoint at a time. Every such order determines a unique starting vertex and sequence of extensions. When the final interval is the whole cycle, the earliest vertex may be arbitrary, after which the same endpoint rule applies. There is only one distinct outside neighbor at length $`n-1`$, so each whole-cycle order is counted once. This proves (4).
 
 ## 3. The contribution from intervals of length at most 13
 
-Suppose $n\ge14$ and write $1$ for a fast clock and $0$ for a slow clock. Let $\bar w_k$ be the average of $w$ for the two alternating $k$-letter words. For a 13-letter word $u=u_1\cdots u_{13}$, write $\operatorname{suf}_k u$ for its length-$k$ suffix and define
+Suppose $`n\ge14`$ and write $`1`$ for a fast clock and $`0`$ for a slow clock. Let $`\bar w_k`$ be the average of $`w`$ for the two alternating $`k`$-letter words. For a 13-letter word $`u=u_1\cdots u_{13}`$, write $`\mathrm{suf}_k u`$ for its length-$`k`$ suffix and define
 
-$$
+```math
 c(u)=\sum_{k=1}^{13}(-1)^{k-1}
-\bigl[\bar w_k-w(\operatorname{suf}_k u)\bigr],
+\bigl[\bar w_k-w(\mathrm{suf}_k u)\bigr],
 \qquad
 s(u)=2u_{13}-1,\qquad d(u)=\mathbf 1_{\{u_{12}=u_{13}\}}.
-$$
+```
 
 Sum $c(u)$ over the 13-letter windows ending at the successive vertices of the cycle. This gives the alternating assignment's advantage $\Delta_{13}$ in the terms of (4) through length 13. The alternating cycle contains each phase equally often, and $d(u)$ counts each equal-rate edge once.
 
@@ -91,26 +91,26 @@ The graph has 4096 states and 8192 edges. Each $P_u$ has integer coefficients an
 
 **Integer certificate.** For each $0\le j\le80$, there is an integer function $V_j$ on the states such that every edge satisfies
 
-$$
-[x^j]P_u(x)+V_j(\operatorname{suf}_{12}u)
--V_j(\operatorname{pref}_{12}u)\ge0.
+```math
+[x^j]P_u(x)+V_j(\mathrm{suf}_{12}u)
+-V_j(\mathrm{pref}_{12}u)\ge0.
 \tag{6}
-$$
+```
 
 The checker stores polynomials in increasing coefficient order and verifies exact division in (3). For each coefficient it initializes every $V_j$ to zero. Each round replaces the value at a state by the minimum of its current value and all sums of an outgoing edge coefficient and the previous value at its destination. After stabilization it checks (6) directly for every edge. All 81 checks pass, with at most 14 update rounds. [Window certificate checker](../code/cycle_clocks/verify_windows.py)
 
 The cyclic windows form a closed walk in this graph. Summing (6) along the walk cancels the differences in $V_j$, so $\sum_u P_u(x)$ has nonnegative coefficients, with each window counted at every occurrence. Equal numbers of fast and slow clocks give $\sum_u s(u)=0$, and $\sum_u d(u)=D(a)$. Dividing (5) summed over the walk by $192Q(x)(x+2)^2$ yields
 
-$$
+```math
 \Delta_{13}\ge \tfrac1{64}\,D(a)t^2.
 \tag{7}
-$$
+```
 
 The correction $4s(u)$ in (5) depends on whether the final clock in the window is fast or slow. The corrections sum to zero around the balanced cycle.
 
 ## 4. Control of longer intervals
 
-Write $R=(\mathbb E K(a^*)-\mathbb E K(a))-\Delta_{13}$. For $D(a)>0$, the tail estimate is $|R|<D(a)t^2/100$. For each actual interval of length $k<n$, use as its reference the alternating word with the same initial rate. The balance condition makes the sum of the reference terms equal to the corresponding sum for $a^*$. A difference occurs only in an interval containing an equal-rate edge, and at most $(k-1)D(a)$ intervals do.
+Write $`R=(\mathbb E K(a^*)-\mathbb E K(a))-\Delta_{13}`$. For $`D(a)>0`$, the tail estimate is $`|R|<D(a)t^2/100`$. For each actual interval of length $`k<n`$, use as its reference the alternating word with the same initial rate. The balance condition makes the sum of the reference terms equal to the corresponding sum for $`a^*`$. A difference occurs only in an interval containing an equal-rate edge, and at most $`(k-1)D(a)`$ intervals do.
 
 An arrival order with $f$ fast clocks is most probable when the fast clocks all come first. Indeed, swapping an adjacent slow-then-fast pair in the order leaves its probability numerator fixed and decreases the denominator at the second step. For $1\le\lambda\le L$, the probability of any fixed order is bounded by
 
@@ -123,9 +123,9 @@ In particular, $M_k(\infty)=1/(\lfloor k/2\rfloor!\lceil k/2\rceil!)$. There are
 
 Near $\lambda=1$ use $q=\log\lambda$. For a fixed order with probability $p(q)$,
 
-$$
+```math
 |p''(q)|\le(k^2+k/4)\,M_k(L).
-$$
+```
 
 The logarithmic derivative of $p$ is the number of fast clocks minus the sum, over the successive steps, of the fraction of the remaining total rate contributed by fast clocks. Each such fraction $\alpha$ has derivative $\alpha(1-\alpha)$. At $q=0$ the linear term of $w$ is a linear function of the fast-clock indicators at the relative positions of the interval. Each relative position sees the same number of fast clocks when summed over the cycle in either assignment, so the linear terms cancel. The whole-cycle terms have the same first derivative by rotation symmetry and balance. This keeps both the factor $D(a)$ and the quadratic factor $t^2$ in the tail estimate.
 
