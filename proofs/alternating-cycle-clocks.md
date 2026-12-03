@@ -8,10 +8,11 @@ Let $n=2m\ge4$. The vertices of $C_n$ have independent exponential clocks. Exact
 
 **For $m\ge3$,**
 
+**(1)**
+
 ```math
 \mathbb E K(a^*)-\mathbb E K(a)
 \ge \frac{9}{1600}\,D(a)t^2.
-\tag{1}
 ```
 
 The two alternating assignments are therefore the only maximizers on a labeled cycle. For $m=2$, the first arrival is accepted and blocks its two neighbors. Its opposite vertex is then also accepted, so every assignment yields exactly two accepted vertices. At $\lambda=1$ all assignments have the same expectation.
@@ -24,30 +25,33 @@ Fix distinct arrival times. Call a vertex a valley if it arrives before both nei
 
 If the arc has even length, the distances from its two valleys to the peak have the same parity. The peak is accepted when both distances are even and is blocked from both sides when they are odd. In either case, consecutive accepted vertices on the arc are two edges apart. If the arc has odd length, the peak is blocked from just one side and there is exactly one gap of three edges. A single valley yields one arc of even length around the entire cycle. Since the gaps between accepted vertices sum to $2m$, in every run
 
+**(2)**
+
 ```math
 K=m-\tfrac12\,\#\{\text{odd-length arcs between consecutive valleys}\}.
-\tag{2}
 ```
 
 ## 2. An exact interval expansion
 
 For a word $u$ of $k$ rates on a path, let $w(u)$ be the probability that every arrival occurs at an endpoint of the remaining path. Set $w(u)=1$ for a single vertex. With endpoint rates $a_{\mathrm L},a_{\mathrm R}$ and total rate $A_u$, memorylessness gives
 
+**(3)**
+
 $$
 w(u)=
 \frac{a_{\mathrm L}w(u\setminus\mathrm L)+a_{\mathrm R}w(u\setminus\mathrm R)}{A_u}
 \qquad (k\ge2).
-\tag{3}
 $$
 
 On the whole cycle let $w_C(a)$ be the probability that, after the first arrival at any vertex, every subsequent arrival is at an endpoint of the remaining path. With indices read modulo $n$,
+
+**(4)**
 
 $$
 \mathbb E K(a)
 =\sum_{k=1}^{n-1}(-1)^{k-1}
 \sum_{i=0}^{n-1}w(a_i,\ldots,a_{i+k-1})
 +(-1)^{n-1}w_C(a).
-\tag{4}
 $$
 
 To see this, call a vertex available at time $s$ if its clock has yet to ring and it has no accepted neighbor. Availability can only be lost. For a contiguous interval $I$, let $Q_I(s)$ be the probability that all its vertices are available, let $A_I$ be the sum of their rates, and set $H_I(s)=e^{A_I s}Q_I(s)$. All vertices of $I$ cease to be jointly available when one of their own clocks rings or when an available outside neighbor rings. Let $\partial I$ be the set of distinct outside neighbors. The instantaneous loss rates give
@@ -82,28 +86,31 @@ Every $Q(x)w(u)$ with $|u|\le13$ has integer coefficients. In (3), a mixed word 
 
 Form a directed graph with the 12-letter words as vertices. Every 13-letter word $u$ gives an edge from its 12-letter prefix to its 12-letter suffix, with polynomial
 
+**(5)**
+
 $$
 P_u(x)=192Q(x)(x+2)^2c(u)-Q(x)x^2[4s(u)+3d(u)].
-\tag{5}
 $$
 
 The graph has 4096 states and 8192 edges. Each $P_u$ has integer coefficients and degree at most 80.
 
 **Integer certificate.** For each $0\le j\le80$, there is an integer function $V_j$ on the states such that every edge satisfies
 
+**(6)**
+
 ```math
 [x^j]P_u(x)+V_j(\mathrm{suf}_{12}u)
 -V_j(\mathrm{pref}_{12}u)\ge0.
-\tag{6}
 ```
 
 The checker stores polynomials in increasing coefficient order and verifies exact division in (3). For each coefficient it initializes every $V_j$ to zero. Each round replaces the value at a state by the minimum of its current value and all sums of an outgoing edge coefficient and the previous value at its destination. After stabilization it checks (6) directly for every edge. All 81 checks pass, with at most 14 update rounds. [Window certificate checker](../code/cycle_clocks/verify_windows.py)
 
 The cyclic windows form a closed walk in this graph. Summing (6) along the walk cancels the differences in $V_j$, so $\sum_u P_u(x)$ has nonnegative coefficients, with each window counted at every occurrence. Equal numbers of fast and slow clocks give $\sum_u s(u)=0$, and $\sum_u d(u)=D(a)$. Dividing (5) summed over the walk by $192Q(x)(x+2)^2$ yields
 
+**(7)**
+
 ```math
 \Delta_{13}\ge \tfrac1{64}\,D(a)t^2.
-\tag{7}
 ```
 
 The correction $4s(u)$ in (5) depends on whether the final clock in the window is fast or slow. The corrections sum to zero around the balanced cycle.
